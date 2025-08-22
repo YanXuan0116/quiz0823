@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>題庫練習</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .question { margin-bottom: 20px; }
+    button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>題庫練習</h1>
+  <div id="quiz"></div>
+  <button onclick="nextQuestion()">下一題</button>
+
+  <script>
+    let questions = [];
+    let current = 0;
+
+    async function load() {
+      let res = await fetch("questions.json");
+      questions = await res.json();
+      showQuestion();
+    }
+
+    function showQuestion() {
+      let q = questions[current];
+      let div = document.getElementById("quiz");
+      div.innerHTML = `
+        <div class="question">
+          <p><b>${q.id}. ${q.question}</b></p>
+          ${q.options.map(o => `<p>${o}</p>`).join("")}
+          <p style="color:green;">答案：${q.answer}</p>
+        </div>
+      `;
+    }
+
+    function nextQuestion() {
+      current = (current + 1) % questions.length;
+      showQuestion();
+    }
+
+    load();
+  </script>
+</body>
+</html>
